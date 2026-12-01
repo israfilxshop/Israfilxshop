@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07090d">
+  <title>RESELLER HUB</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<!-- Part 2/5: Header, Navigation, Pages & Modals -->
+<div id="preloader">
+  <img id="loaderLogo" src="" alt="Logo" style="width:52px;height:52px;border-radius:12px;object-fit:cover;display:none;">
+  <div id="loaderBrand" style="font-size:18px;font-weight:700;letter-spacing:0.4px;">RESELLER HUB</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<header class="topbar">
+  <div class="brand-box" id="brandClickArea" title="Tap 5x for Admin">
+    <img id="siteLogo" src="" alt="Brand" class="logo-img" style="display:none;">
+    <span id="siteName" class="brand-title">RESELLER HUB</span>
+    <span class="live-pill"><span class="dot"></span>LIVE</span>
+  </div>
+
+  <div class="header-right">
+    <button type="button" class="credit-chip" id="openCreditModalBtn">
+      <span>Credits:</span>
+      <strong id="headerCredits">0</strong>
+      <span class="plus-badge">+</span>
+    </button>
+    <button type="button" class="user-chip" id="userAuthTrigger">
+      <img id="userAvatar" src="" alt="User" class="avatar-sm" style="display:none;">
+      <span id="userLabel">Sign In</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME TAB -->
+  <section id="tab-home" class="page active">
+    <div class="card">
+      <div class="card-head">
+        <h2>Launch Glory Squad</h2>
+        <span id="rateBadge" class="tag">$1.00 / credit</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Region</label>
+          <select id="launchRegion" class="input">
+            <option value="bd">Bangladesh (BD - Basic)</option>
+            <option value="me">Middle East (ME - Premium)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Clan ID</label>
+          <input id="launchClanId" type="text" class="input" placeholder="e.g. 123456789">
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="launchGroupBtn">Launch Squad Group</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Active Groups</h2>
+        <button type="button" class="btn btn-ghost sm" id="refreshGroupsBtn">Refresh</button>
+      </div>
+      <div id="activeGroupsList" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- COUPONS TAB -->
+  <section id="tab-coupons" class="page">
+    <div class="card">
+      <h2>Redeem Coupon</h2>
+      <div class="row-gap">
+        <input id="redeemCodeInput" type="text" class="input" placeholder="XXXX-XXXX-XXXX">
+        <button type="button" class="btn btn-success sm-btn" id="redeemCouponBtn">Redeem</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Create Coupon</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Basic Credits</label>
+          <input id="createBasicInput" type="number" min="1" max="100" value="1" class="input">
+        </div>
+        <div class="field">
+          <label>Premium Credits</label>
+          <input id="createPremiumInput" type="number" min="0" max="20" value="0" class="input">
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="createCouponBtn">Generate Coupon</button>
+      <div id="myCouponsList" class="stack mt-12"></div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE & LOGS TAB -->
+  <section id="tab-archive" class="page">
+    <div class="card">
+      <h2>Squad Archive</h2>
+      <input id="archiveSearch" type="text" class="input mb-10" placeholder="Search clan or group ID...">
+      <div id="archiveList" class="stack"></div>
+    </div>
+
+    <div class="card">
+      <h2>Activity Log</h2>
+      <div id="activityLogList" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT TAB -->
+  <section id="tab-account" class="page">
+    <div class="card" id="profileCard">
+      <div class="profile-row">
+        <img id="accAvatar" src="" alt="Avatar" class="avatar-lg" style="display:none;">
+        <div>
+          <h2 id="accName">Guest Visitor</h2>
+          <p id="accEmail" class="muted">Optional Google sign-in available anytime</p>
+          <p class="muted mt-4">Support Code: <strong id="accSupportCode" class="accent-text">SUP-000000</strong></p>
+        </div>
+      </div>
+      <div class="row-gap mt-12">
+        <button type="button" class="btn btn-primary" id="googleSignInBtn">Continue with Google</button>
+        <button type="button" class="btn btn-ghost" id="signOutBtn" style="display:none;">Sign Out</button>
+        <button type="button" class="btn btn-warn" id="openAdminBtn">Admin Panel</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Official Channels & Support</h2>
+      <div class="social-grid" id="socialLinksBox"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-btn active" data-tab="home">Home</button>
+  <button type="button" class="nav-btn" data-tab="coupons">Coupons</button>
+  <button type="button" class="nav-btn" data-tab="archive">Archive</button>
+  <button type="button" class="nav-btn" data-tab="account">Account</button>
+</nav>
+
+<!-- ADMIN MODAL -->
+<div class="modal" id="adminModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Admin Control Panel</h3>
+      <button type="button" class="close-btn" id="closeAdminModal">&times;</button>
+    </div>
+
+    <div id="adminAuthStep">
+      <div class="field">
+        <label>Admin Passcode</label>
+        <input type="password" id="adminPassInput" class="input" placeholder="Enter passcode">
+      </div>
+      <button type="button" class="btn btn-primary" id="verifyAdminBtn">Unlock Panel</button>
+    </div>
+
+    <div id="adminDashboardStep" style="display:none;">
+      <div class="stats-row mb-12">
+        <div class="stat-box"><span>Total Users</span><strong id="statUsersCount">0</strong></div>
+        <div class="stat-box"><span>Active Groups</span><strong id="statGroupsCount">0</strong></div>
+        <div class="stat-box"><span>Logs</span><strong id="statLogsCount">0</strong></div>
+      </div>
+
+      <div class="field">
+        <label>Website Name</label>
+        <input type="text" id="cfgSiteName" class="input">
+      </div>
+
+      <div class="field">
+        <label>Logo Upload (Any File Size, Auto-Fits Frame)</label>
+        <input type="file" id="cfgLogoFile" accept="image/*" class="input">
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Currency</label>
+          <select id="cfgCurrency" class="input">
+            <option value="$">$ (USD)</option>
+            <option value="৳">৳ (BDT)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Price Per Credit</label>
+          <input type="number" step="0.01" id="cfgPrice" class="input">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>API Base URL</label>
+        <input type="text" id="cfgBaseUrl" class="input">
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Reseller API Key</label>
+          <input type="text" id="cfgApiKey" class="input">
+        </div>
+        <div class="field">
+          <label>Master Key (x-api-key)</label>
+          <input type="text" id="cfgMasterKey" class="input">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>WhatsApp Link</label>
+          <input type="text" id="cfgWhatsapp" class="input" placeholder="https://wa.me/...">
+        </div>
+        <div class="field">
+          <label>Telegram Link</label>
+          <input type="text" id="cfgTelegram" class="input" placeholder="https://t.me/...">
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>YouTube URL</label>
+          <input type="text" id="cfgYoutube" class="input" placeholder="https://youtube.com/...">
+        </div>
+        <div class="field">
+          <label>TikTok URL</label>
+          <input type="text" id="cfgTiktok" class="input" placeholder="https://tiktok.com/@...">
+        </div>
+        <div class="field">
+          <label>Facebook URL</label>
+          <input type="text" id="cfgFacebook" class="input" placeholder="https://facebook.com/...">
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-success mb-12" id="saveAdminCfgBtn">Save Settings</button>
+
+      <h4 class="mb-8">Registered Users & Activity</h4>
+      <div id="adminUsersList" class="stack mb-12"></div>
+      <div id="adminActivityList" class="stack"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
